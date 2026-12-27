@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "maturityHours": 48,
+  "historyWindowDays": 365,
+  "maxPostsForTrend": 1500,
+  "minTotalSample": 12,
+  "minGroupSample": 5,
+  "recentWindowDays": 14,
+  "recentWindowRatioFallback": 0.3,
+  "exactMannWhitneyMaxProduct": 400,
+  "pValueThreshold": 0.05,
+  "cliffsDeltaBands": {
+    "negligible": 0.147,
+    "small": 0.33,
+    "medium": 0.474
+  },
+  "significantCliffsDeltaMin": 0.33,
+  "viralIllusionMeanDropRatio": 0.3,
+  "jaccardMaxPosts": 120,
+  "jaccardMaxChars": 600,
+  "jaccardWarnThreshold": 0.45,
+  "jaccardHighThreshold": 0.55,
+  "rapidGapHours": 2.0,
+  "healthyGapHours": 4.0,
+  "rapidBurstRatioWarn": 0.35,
+  "externalLinkRatioWarn": 0.4,
+  "hashtagWarnCount": 2,
+  "hashtagRiskCount": 4,
+  "mentionRiskCount": 4,
+  "historicReportStaleDays": 25,
+  "piiSnippetMaxChars": 120,
+  "fileLimitsBytes": {
+    "json": 10485760,
+    "csv": 10485760,
+    "tweetsJs": 36700160,
+    "text": 2097152
+  }
+}

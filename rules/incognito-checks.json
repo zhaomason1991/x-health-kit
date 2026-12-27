@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "states": [
+    {
+      "id": "clear",
+      "label": {
+        "zh": "能正常看到",
+        "en": "Visible"
+      },
+      "tone": "ok"
+    },
+    {
+      "id": "restricted",
+      "label": {
+        "zh": "搜不到 · 被藏了",
+        "en": "Hidden / Missing"
+      },
+      "tone": "risk"
+    },
+    {
+      "id": "login_wall",
+      "label": {
+        "zh": "弹登录框看不了",
+        "en": "Login Prompt"
+      },
+      "tone": "neutral"
+    },
+    {
+      "id": "skipped",
+      "label": {
+        "zh": "还没测",
+        "en": "Not Tested"
+      },
+      "tone": "neutral"
+    }
+  ],
+  "perspectiveNote": {
+    "zh": "重要提醒：千万别用你自己正在登录的账号直接点开（自己搜自己永远能搜到）！请换一个【没关注你的小号】或发给朋友点开看；如果用浏览器无痕窗口弹出了登录框，选「弹登录框看不了」，这不算限流。",
+    "en": "Important: Do NOT open these links while logged into your own X account (you can always see yourself). Use a separate logged-in account that does NOT follow you, or ask a friend. If incognito shows a login screen, pick 'Login Prompt'—that is not a ban."
+  },
+  "checks": [
+    {
+      "id": "profile_visibility",
+      "urlTemplate": "https://x.com/{handle}",
+      "requiresReplyUrl": false,
+      "title": {
+        "zh": "1. 陌生人点进你主页能不能正常看",
+        "en": "1. Can strangers view your profile normally?"
+      },
+      "guide": {
+        "zh": "用没关注你的账号（或无痕窗口）点进主页，看能不能正常刷出头像和近期帖子，有没有弹出整页的「敏感内容警告」挡住画面。",
+        "en": "Open your profile from a non-following account; check that posts load normally without a full-page sensitive content warning."
+      },
+      "restrictedMeaning": {
+        "zh": "主页打不开或被整页敏感内容警告挡住，通常是账号开启了私密保护、被冻结或被标了全账号敏感限制。",
+        "en": "Profile cannot be reached or sits behind an account-wide content warning screen."
+      }
+    },
+    {
+      "id": "search_suggestion",
+      "urlTemplate": "https://x.com/search?q=%40{handle}&src=typed_query&f=user",
+      "requiresReplyUrl": false,
+      "title": {
+        "zh": "2. 搜你名字时，用户列表里找不找得到你",
+        "en": "2. Does your account show up when searching your name?"
+      },
+      "guide": {
+        "zh": "用没关注你的登录账号打开搜索结果「用户（People）」栏，或者在搜索框输入 @{handle}，看列表和下拉联想里有没有你的账号。",
+        "en": "From a non-following logged-in account, check the People search tab or type @{handle} in the search box to see if your profile appears."
+      },
+      "restrictedMeaning": {
+        "zh": "搜全名也找不到你的账号卡片，说明你在默认开启安全搜索的陌生人眼里被隐藏了（常因头像、背景或过往配图被判敏感）。",
+        "en": "Your profile is hidden from People search and autocomplete for non-followers with default safety settings."
+      }
+    },
+    {
+      "id": "search_ban",
+      "urlTemplate": "https://x.com/search?q=from%3A{handle}&src=typed_query&f=live",
+      "fallbackGoogleTemplate": "https://www.google.com/search?q=site%3Ax.com+%22{handle}%22",
+      "requiresReplyUrl": false,
+      "title": {
+        "zh": "3. 搜你的近期帖子，「最新」栏里能不能搜出来",
+        "en": "3. Do your recent posts appear in Latest search?"
+      },
+      "guide": {
+        "zh": "用没关注你的登录账号打开链接（已自动切到「最新 / Latest」栏），看能不能搜出你最近 7 天发的普通帖子。如果手头实在没有小号或朋友帮忙，也可以点「去 Google 搜看」辅助观察 Google 是否仍能收录你的近期帖。",
+        "en": "From a non-following logged-in account, open this Latest search link and check if your posts from the last 7 days appear. If you don't have a second account handy, click 'Check Google' as a rough secondary check on recent indexation."
+      },
+      "restrictedMeaning": {
+        "zh": "主页明明有新帖，但别人搜「最新」一片空白，说明正处于搜索限流（或刚注册新号的初期观察期）。",
+        "en": "Posts exist on your profile, but outside viewers see zero results in Latest search."
+      }
+    },
+    {
+      "id": "ghost_reply",
+      "urlTemplate": "{replyParentUrl}",
+      "requiresReplyUrl": true,
+      "title": {
+        "zh": "4. 你给别人评论时，会不会被隐藏或折叠到底部",
+        "en": "4. Are your replies on other people's posts hidden or buried?"
+      },
+      "guide": {
+        "zh": "在下方粘贴一条【你最近去评论过的别人的原帖链接】（注意是别人的主帖链接，不是你那条评论自己的链接），用没关注你的账号打开原帖往下翻到底，看找不找得到你的评论。",
+        "en": "Paste the URL of someone else's post that you recently replied to (the parent post, not your reply link). Open it from a non-following account and scroll down to see if your reply is visible or buried under 'Show more'."
+      },
+      "restrictedMeaning": {
+        "zh": "点开底部折叠栏仍完全找不到你的评论，说明评论被系统直接隐藏；被压在最底下折叠栏里，说明评论权重被调低。",
+        "en": "Missing even after expanding 'Show more' means your replies are hidden; tucked behind the spam fold means reply deboosting."
+      }
+    }
+  ]
+}

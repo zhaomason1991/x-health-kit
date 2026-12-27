@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "external_link_in_body",
+      "severity": "warn",
+      "evidenceGrade": "L3_HEURISTIC",
+      "badge": {
+        "zh": "易掉推荐量",
+        "en": "Link Friction"
+      },
+      "title": {
+        "zh": "正文直接放了外部链接",
+        "en": "Direct External Link in Post"
+      },
+      "why": {
+        "zh": "平台希望把读者留在站内看帖；普通账号在正文直接贴站外链接，陌生人刷到的机会通常会明显变少，用冷门短链还容易被系统误拦。",
+        "en": "X favors keeping readers on-platform; root posts carrying direct external links typically get less non-follower reach, and generic shorteners risk safety blocks."
+      },
+      "fix": {
+        "zh": "正文只留核心内容或配图（不放链接），发出去以后，立刻在自己评论区第一条贴上直达链接。",
+        "en": "Keep the main post link-free with full context or media, then drop the direct URL in your very first reply."
+      }
+    },
+    {
+      "id": "engagement_bait_triggers",
+      "severity": "risk",
+      "evidenceGrade": "L1_OFFICIAL_MECHANISM",
+      "badge": {
+        "zh": "官方打击项",
+        "en": "Official Penalty"
+      },
+      "zhPhrases": [
+        "评论扣",
+        "评论区扣",
+        "扣1",
+        "扣 1",
+        "留言领",
+        "留邮箱",
+        "转发抽",
+        "转推抽",
+        "转发并关注",
+        "看到最后"
+      ],
+      "enPhrases": [
+        "reply to get",
+        "comment below to get",
+        "drop an emoji",
+        "dm me for",
+        "repost to win",
+        "rt to win",
+        "like and rt",
+        "follow and rt",
+        "wait till the end",
+        "number 3 will shock"
+      ],
+      "title": {
+        "zh": "带有诱导评论、转发或标题党话术",
+        "en": "Engagement-Bait or Clickbait Phrasing"
+      },
+      "why": {
+        "zh": "X 后台会专门识别「评论扣 1 领资料、转发抽奖、看到最后」这类话术；一旦命中，就算底下评论转发再多，系统也不会因此把帖子推给陌生人。",
+        "en": "X actively detects 'Reply to get / RT to win / Wait till the end' hooks and strips their reply, repost, or click weight to zero in Home recommendations."
+      },
+      "fix": {
+        "zh": "删掉索要评论或转发的口令，直接把实用内容亮出来，结尾正常聊一句你的真实看法或提问。",
+        "en": "Remove 'Reply X for link / RT to win' prompts; share the real takeaway upfront and ask a genuine question."
+      }
+    },
+    {
+      "id": "hashtag_overload",
+      "severity": "warn",
+      "evidenceGrade": "L3_HEURISTIC",
+      "badge": {
+        "zh": "易判刷屏",
+        "en": "Spam Signal"
+      },
+      "warnThreshold": 2,
+      "riskThreshold": 4,
+      "title": {
+        "zh": "#话题标签加得太多",
+        "en": "Too Many #Hashtags"
+      },
+      "why": {
+        "zh": "现在系统直接读正文就能分清主题；加超过 2 个 #标签不仅帮不到推荐，反而很像营销号刷屏，还会打断阅读。",
+        "en": "X already understands post topics directly from plain text; stacking more than 2 hashtags looks like promo spam and hurts reading flow."
+      },
+      "fix": {
+        "zh": "最多留 1 个核心话题标签（甚至一个都不加），把关键词自然写进句子里就行。",
+        "en": "Keep at most 1 specific tag (or none at all) and work topic keywords naturally into your sentences."
+      }
+    },
+    {
+      "id": "mass_mentions",
+      "severity": "risk",
+      "evidenceGrade": "L3_HEURISTIC",
+      "badge": {
+        "zh": "易判骚扰",
+        "en": "Spam Tagging"
+      },
+      "riskThreshold": 4,
+      "title": {
+        "zh": "一条帖子里 @ 了太多人",
+        "en": "Too Many @Mentions in One Post"
+      },
+      "why": {
+        "zh": "单条帖子同时 @ 4 个及以上账号很容易被风控当成群发骚扰；只要其中一个人点「不感兴趣」或静音举报，扣分极重。",
+        "en": "Tagging 4+ accounts in one post looks like mass solicitation and triggers heavy ranking penalties if anyone mutes or reports it."
+      },
+      "fix": {
+        "zh": "最多只 @ 1～2 个最直接相关的人；提到其他人或品牌时直接写名字，把前面的 @ 删掉。",
+        "en": "Tag at most 1-2 directly involved people; write other names as plain text without the @ symbol."
+      }
+    },
+    {
+      "id": "duplicate_similarity",
+      "severity": "risk",
+      "evidenceGrade": "L1_OFFICIAL_MECHANISM",
+      "badge": {
+        "zh": "重复刷屏",
+        "en": "Duplicate Text"
+      },
+      "warnSimilarity": 0.45,
+      "riskSimilarity": 0.55,
+      "title": {
+        "zh": "和上一条帖子写得太像",
+        "en": "Too Similar to Your Previous Post"
+      },
+      "why": {
+        "zh": "连着发差不多的话，或者在不同帖子底下复制粘贴同一套回复，是最容易触发系统静默限流和折叠评论的原因。",
+        "en": "Posting near-identical text back-to-back or pasting the same reply across threads is a top trigger for spam filtering and hidden replies."
+      },
+      "fix": {
+        "zh": "换个开头和说法重新写，别复制粘贴同一段话，改到右边这张提示卡自动消失即可。",
+        "en": "Rewrite the opening and angle from scratch instead of copy-pasting—edit until this warning card disappears."
+      }
+    },
+    {
+      "id": "shouting_and_symbol_spam",
+      "severity": "warn",
+      "evidenceGrade": "L3_HEURISTIC",
+      "badge": {
+        "zh": "像营销广告",
+        "en": "Ad-Like Style"
+      },
+      "emojiWarnCount": 6,
+      "title": {
+        "zh": "大写字母、感叹号或表情堆得太多",
+        "en": "Excessive ALL-CAPS, Symbols, or Emojis"
+      },
+      "why": {
+        "zh": "连续感叹号（!!!）、成片全大写英文或满屏火焰火箭表情非常像机器群发广告，容易让读者直接划走或点屏蔽。",
+        "en": "Repeated exclamation marks, blocks of ALL-CAPS words, or walls of emojis look like automated promo spam and drive reader mutes."
+      },
+      "fix": {
+        "zh": "去掉多余的感叹号和装饰表情，用具体数字和干净换行来突出重点。",
+        "en": "Trim extra exclamation marks and decorative emojis; let specific numbers and clean line breaks create emphasis."
+      }
+    },
+    {
+      "id": "ai_slop_tone",
+      "severity": "warn",
+      "evidenceGrade": "L3_HEURISTIC",
+      "badge": {
+        "zh": "套话多·易划走",
+        "en": "AI Filler Tone"
+      },
+      "title": {
+        "zh": "套话与 AI 腔较重，读者容易一眼划走",
+        "en": "Heavy Filler / AI Phrasing Hurts Read Time"
+      },
+      "why": {
+        "zh": "平台不会单纯因为用 AI 写稿而封号，但空洞黑话、铺垫套话和生硬排比会让读者前两秒就划走；没人停下来看完和收藏，推荐量自然上不去。",
+        "en": "X does not ban posts just for using AI, but generic buzzwords and formulaic intros make readers scroll past—hurting read time and bookmarks."
+      },
+      "fix": {
+        "zh": "删掉开头铺垫、黑话和生硬排比，第一句直接讲具体事实或亲身经历，说完重点立刻停笔。",
+        "en": "Cut throat-clearing intros and buzzwords; start right with a concrete fact or personal observation and stop when done."
+      }
+    }
+  ]
+}

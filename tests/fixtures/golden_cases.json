@@ -1,0 +1,44 @@
+{
+  "asOfIso": "2026-12-25T12:00:00Z",
+  "uthActiveJson": {
+    "notes": "Official Under the Hood sample",
+    "period": {
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30",
+      "timezone": "UTC"
+    },
+    "generatedAt": "2026-12-12T00:00:00Z",
+    "postCount": 40,
+    "postLabels": [
+      {
+        "label": "SPAM_HIGH_RECALL",
+        "about": "Post detected by automated systems as one that may contain spam.",
+        "effect": "Post hidden from recommendations to non-followers.",
+        "posts": 2,
+        "totalPostsInMonth": 40,
+        "percentageOfPosts": "5.00%",
+        "postIds": ["900102", "900105"]
+      },
+      {
+        "label": "PROMOTES_REPLIES",
+        "about": "Post detected by automated systems as one that may be intended to artificially drive replies.",
+        "effect": "Predicted replies are not counted when ranking this post in the Home timeline.",
+        "posts": 1,
+        "totalPostsInMonth": 40,
+        "percentageOfPosts": "2.50%",
+        "postIds": ["900108"]
+      },
+      {
+        "label": "BystanderReport(de)",
+        "about": "Post withheld where the content has been found to violate local law(s).",
+        "effect": "Post is not shown on X in DE.",
+        "posts": 1,
+        "totalPostsInMonth": 40,
+        "percentageOfPosts": "2.50%"
+      }
+    ],
+    "accountLabels": []
+  },
+  "viralIllusionCsv": "Post id,Date,Post text,Post Link,Impressions,Likes,Engagements,Bookmarks,Shares,Replies,Reposts,Profile visits,Detail expands,URL clicks\n1020,2026-12-25 06:00:00,\"Brand new post still maturing within 6 hours\",https://x.com/demo/status/1020,120,4,15,1,0,1,0,2,10,0\n1016,2026-12-22 10:00:00,\"Clean engineering teardown on static SQLite indexing part 6\",https://x.com/demo/status/1016,1150,28,95,14,3,6,4,12,88,0\n1015,2026-12-20 10:00:00,\"Benchmarking cold start memory across three runtimes\",https://x.com/demo/status/1015,1080,25,84,12,2,5,3,10,80,0\n1014,2026-12-18 10:00:00,\"Why lockfile auditing caught an unexpected transitive script\",https://x.com/demo/status/1014,1210,31,102,16,4,7,5,14,94,0\n1013,2026-12-16 10:00:00,\"Plain CSS print media rules for multi-page diagnostic sheets\",https://x.com/demo/status/1013,990,22,79,11,2,4,2,9,73,0\n1012,2026-12-14 10:00:00,\"Handling RFC 4180 multiline quoted cells without regex backtracking\",https://x.com/demo/status/1012,1120,27,90,13,3,5,3,11,85,0\n1011,2026-12-12 10:00:00,\"RT @other_author Huge announcement with 90k views that must be excluded\",https://x.com/demo/status/1011,95000,0,10,0,0,0,4200,0,5,0\n1010,2026-12-12 09:00:00,\"@friend totally agree with your point on memory safety\",https://x.com/demo/status/1010,85,2,6,0,0,1,0,0,4,0\n1008,2026-12-05 10:00:00,\"One massive outlier viral post that skewed the monthly mean\",https://x.com/demo/status/1008,48000,980,4200,620,140,190,210,540,3600,0\n1007,2026-12-03 10:00:00,\"Baseline note on zero-dependency Python CLI argument validation\",https://x.com/demo/status/1007,1140,26,89,13,3,5,3,11,84,0\n1006,2026-12-01 10:00:00,\"Baseline comparison of nonparametric quantile estimators\",https://x.com/demo/status/1006,1060,24,82,11,2,5,3,9,78,0\n1005,2026-11-28 10:00:00,\"Baseline guide to strict Content-Security-Policy headers\",https://x.com/demo/status/1005,1190,29,96,15,3,6,4,13,91,0\n1004,2026-11-25 10:00:00,\"Baseline walkthrough of Windows reparse point safety checks\",https://x.com/demo/status/1004,1020,23,80,12,2,4,2,10,76,0\n1003,2026-11-22 10:00:00,\"Baseline notes on typography contrast on warm editorial paper\",https://x.com/demo/status/1003,1110,25,88,13,3,5,3,11,83,0\n1002,2026-11-19 10:00:00,\"Baseline checklist for deterministic cross-language test parity\",https://x.com/demo/status/1002,1160,28,92,14,3,6,4,12,86,0",
+  "frictionDropCsv": "Post id,Date,Post text,Post Link,Impressions,Likes,Engagements,Bookmarks,Shares,Replies,Reposts,Profile visits,Detail expands,URL clicks\n900108,2026-12-22 11:15:00,\"Check out our new SaaS launch now https://promo-site.example/deal #ai #saas #growth\",https://x.com/demo/status/900108,210,3,12,0,0,1,0,1,9,4\n900107,2026-12-22 10:30:00,\"Grab our SaaS launch discount today https://promo-site.example/deal #ai #saas\",https://x.com/demo/status/900107,240,4,14,0,0,1,0,1,11,5\n900106,2026-12-20 11:10:00,\"Read my latest blog post here https://promo-site.example/post2\",https://x.com/demo/status/900106,260,4,15,1,0,0,0,1,12,6\n900105,2026-12-20 10:00:00,\"New product update live at https://promo-site.example/post1\",https://x.com/demo/status/900105,230,3,13,0,0,1,0,1,10,5\n900104,2026-12-18 11:00:00,\"Sign up on our external portal https://promo-site.example/signup\",https://x.com/demo/status/900104,250,4,14,1,0,0,0,1,11,4\n900103,2026-12-18 09:40:00,\"Another quick link drop https://promo-site.example/news\",https://x.com/demo/status/900103,220,3,11,0,0,0,0,0,9,3\n900102,2026-12-04 16:00:00,\"Detailed native breakdown of latency numbers across edge regions\",https://x.com/demo/status/900102,1850,46,160,32,8,14,9,24,145,0\n900101,2026-12-02 10:00:00,\"Seven concrete lessons from auditing 30 open repositories\",https://x.com/demo/status/900101,2100,52,185,38,10,16,11,29,170,0\n900100,2026-11-29 15:00:00,\"How we cut bundle size from 420 KB to 68 KB without losing features\",https://x.com/demo/status/900100,1940,49,172,35,9,15,10,26,155,0\n900099,2026-11-26 09:00:00,\"Side-by-side schema comparison of three local storage formats\",https://x.com/demo/status/900099,1780,42,150,29,7,12,8,22,138,0\n900098,2026-11-23 14:00:00,\"Why median and IQR beat mean when tracking creator metrics\",https://x.com/demo/status/900098,2050,50,180,36,9,15,10,27,162,0\n900097,2026-11-20 08:00:00,\"Practical checklist for zero-network static web diagnostics\",https://x.com/demo/status/900097,1890,47,165,33,8,13,9,25,149,0\n900096,2026-11-17 14:00:00,\"Clean architecture notes on sharing JSON rules between Python and TS\",https://x.com/demo/status/900096,1980,48,170,34,9,14,10,26,158,0"
+}

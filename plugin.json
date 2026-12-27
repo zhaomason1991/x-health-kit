@@ -1,0 +1,12 @@
+{
+  "name": "x-health-kit",
+  "displayName": "X Health Kit",
+  "version": "1.0.0",
+  "description": "Local-first, zero-credential X (Twitter) account health auditor and pre-flight post risk checker (Web static app + Agent Skill).",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "suggestedPrompts": [
+    "Use x-health-kit to audit my X account health from this Under the Hood JSON and Analytics CSV, and give me a 7-day recovery plan",
+    "Use x-health-kit to analyze my X archive tweets.js for reach drops, posting burst decay, external link friction, and duplicate templates",
+    "Run x-health-kit pre-flight check on this draft X post for distribution triggers and AI-slop phrasing, then give me two clean rewrites"
+  ]
+}

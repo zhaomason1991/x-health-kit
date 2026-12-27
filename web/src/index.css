@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F5F6F8;
+  --bg-card: #FFFFFF;
+  --bg-subcard: #FFFFFF;
+  --bg-groove: #EEF0F4;
+  --bg-muted: #EEF0F4;
+  --bg-hover: #E5E8EE;
+
+  --text-primary: #0F1115;
+  --text-secondary: #434A57;
+  --text-muted: #5C6472;
+
+  --border-subtle: rgba(15, 17, 21, 0.075);
+  --border-strong: rgba(15, 17, 21, 0.14);
+  --ring-focus: rgba(15, 17, 21, 0.16);
+
+  --accent-ink: #14171F;
+  --accent-ink-fg: #FFFFFF;
+
+  --signal-ok: #067647;
+  --signal-ok-bg: #ECFDF3;
+  --signal-ok-ring: rgba(6, 118, 71, 0.2);
+
+  --signal-warn: #9A3B06;
+  --signal-warn-bg: #FFFAEB;
+  --signal-warn-ring: rgba(154, 59, 6, 0.22);
+
+  --signal-risk: #BE123C;
+  --signal-risk-bg: #FFF1F3;
+  --signal-risk-ring: rgba(190, 18, 60, 0.22);
+
+  --bar-baseline: #CBD5E1;
+  --bar-ok: #10B981;
+  --bar-warn: #F59E0B;
+  --bar-risk: #E11D48;
+
+  --ambient-dot: rgba(15, 17, 21, 0.055);
+  --ambient-glow: rgba(255, 255, 255, 0.78);
+
+  --bezel-bg: rgba(15, 17, 21, 0.036);
+  --bezel-shadow:
+    inset 0 1px 2px rgba(15, 17, 21, 0.065),
+    0 0 0 1px rgba(15, 17, 21, 0.048);
+
+  --core-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 1px rgba(15, 17, 21, 0.065),
+    0 4px 12px -2px rgba(15, 17, 21, 0.04),
+    0 20px 42px -14px rgba(15, 17, 21, 0.075);
+
+  --groove-shadow:
+    inset 0 1px 2px rgba(15, 17, 21, 0.055),
+    inset 0 0 0 1px rgba(15, 17, 21, 0.055),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --shadow-float:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 1px rgba(15, 17, 21, 0.085),
+    0 14px 34px -6px rgba(15, 17, 21, 0.14),
+    0 2px 6px -1px rgba(15, 17, 21, 0.05);
+
+  --shadow-control:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(15, 17, 21, 0.045),
+    0 0 0 1px rgba(15, 17, 21, 0.095);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #090A0D;
+  --bg-card: #12151C;
+  --bg-subcard: #171B24;
+  --bg-groove: #0B0D12;
+  --bg-muted: #1A1E27;
+  --bg-hover: #222733;
+
+  --text-primary: #F4F5F8;
+  --text-secondary: #AEB5C2;
+  --text-muted: #8B93A4;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ring-focus: rgba(255, 255, 255, 0.22);
+
+  --accent-ink: #F4F5F8;
+  --accent-ink-fg: #0B0D10;
+
+  --signal-ok: #4ADE80;
+  --signal-ok-bg: rgba(74, 222, 128, 0.11);
+  --signal-ok-ring: rgba(74, 222, 128, 0.25);
+
+  --signal-warn: #FBBF24;
+  --signal-warn-bg: rgba(251, 191, 36, 0.11);
+  --signal-warn-ring: rgba(251, 191, 36, 0.25);
+
+  --signal-risk: #FDA4AF;
+  --signal-risk-bg: rgba(253, 164, 175, 0.12);
+  --signal-risk-ring: rgba(253, 164, 175, 0.26);
+
+  --bar-baseline: #334155;
+  --bar-ok: #22C55E;
+  --bar-warn: #F59E0B;
+  --bar-risk: #FB7185;
+
+  --ambient-dot: rgba(255, 255, 255, 0.058);
+  --ambient-glow: rgba(255, 255, 255, 0.038);
+
+  --bezel-bg: rgba(255, 255, 255, 0.025);
+  --bezel-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.065);
+
+  --core-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.085),
+    0 24px 48px -14px rgba(0, 0, 0, 0.8);
+
+  --groove-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    0 1px 0 rgba(255, 255, 255, 0.045);
+
+  --shadow-float:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 20px 42px -8px rgba(0, 0, 0, 0.85);
+
+  --shadow-control:
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.font-display {
+  font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Sans-serif tabular numbers — crisp Chinese/Latin alignment without wide terminal monospace */
+.font-tabular {
+  font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strictly for <pre> and <code> blocks */
+.font-mono-code {
+  font-family: "Geist Mono Variable", "Cascadia Mono", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== L0: TOP FADING MICRO-DOT MATRIX OVER AMBIENT RADIAL GLOW ==================== */
+.ambient-stage {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 440px;
+  pointer-events: none;
+  z-index: 0;
+  /* Dots layered ABOVE the soft ambient glow so Light mode reveals crisp architectural dots */
+  background-image:
+    radial-gradient(circle, var(--ambient-dot) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 300px at 50% 0%, var(--ambient-glow), transparent 100%);
+  background-size: 22px 22px, 100% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 78% 380px at 50% 0%, #000 18%, transparent 88%);
+  mask-image: radial-gradient(ellipse 78% 380px at 50% 0%, #000 18%, transparent 88%);
+}
+
+/* ==================== L1: DOUBLE-BEZEL NESTED MONOLITH POD (24px - 6px = 18px) ==================== */
+.bezel-shell {
+  padding: 6px;
+  border-radius: 24px;
+  background-color: var(--bezel-bg);
+  box-shadow: var(--bezel-shadow);
+}
+
+.bezel-core {
+  background-color: var(--bg-card);
+  border-radius: 18px;
+  box-shadow: var(--core-shadow);
+}
+
+.surface-bar {
+  background-color: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-control);
+}
+
+.surface-float {
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-float);
+  border-radius: 16px;
+}
+
+/* ==================== L3: SCULPTED PHYSICAL INSET GROOVE (True Recessed Depth in Both Modes) ==================== */
+.inset-groove {
+  background-color: var(--bg-groove);
+  border-radius: 12px;
+  box-shadow: var(--groove-shadow);
+}
+
+.subcard-raised {
+  background-color: var(--bg-subcard);
+  border-radius: 10px;
+  box-shadow: var(--shadow-control);
+}
+
+/* ==================== TACTILE HARDWARE BUTTONS (WCAG AA solid fallback included) ==================== */
+.btn-tactile-primary {
+  background-color: #14171F;
+  background-image: linear-gradient(180deg, #262A35 0%, #111318 100%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(15, 17, 21, 0.24),
+    0 0 0 1px #111318;
+}
+
+[data-theme="dark"] .btn-tactile-primary {
+  background-color: #F4F5F8;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E3E7EF 100%);
+  color: #0B0D10;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.btn-tactile-outline {
+  background-color: var(--bg-subcard);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-control);
+}
+
+/* Calm neutral active state for non-CTA toggle pills (e.g. "还没测" / "弹登录框") */
+.pill-neutral-active {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font-weight: 500;
+}
+
+/* Emil Kowalski Tactile Micro-Interaction */
+.press-scale {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    opacity 150ms var(--ease-out);
+}
+
+.press-scale:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+  }
+  .btn-tactile-primary:hover:not(:disabled) {
+    opacity: 0.93;
+  }
+}
+
+/* ==================== PRECISION DUAL-RING STATUS BEACON (Zero OS Emoji) ==================== */
+@keyframes beacon-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0.12;
+  }
+}
+
+.status-beacon {
+  position: relative;
+  display: inline-flex;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.status-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.status-beacon-ok {
+  background-color: var(--bar-ok);
+  box-shadow: 0 0 0 3px var(--signal-ok-ring);
+}
+
+.status-beacon-warn {
+  background-color: var(--bar-warn);
+  box-shadow: 0 0 0 3px var(--signal-warn-ring);
+}
+.status-beacon-warn::after {
+  background-color: var(--bar-warn);
+  animation: beacon-breathe 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-beacon-risk {
+  background-color: var(--bar-risk);
+  box-shadow: 0 0 0 3px var(--signal-risk-ring);
+}
+.status-beacon-risk::after {
+  background-color: var(--bar-risk);
+  animation: beacon-breathe 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-beacon-neutral {
+  background-color: var(--bar-baseline);
+}
+
+/* ==================== FORM CONTROLS (16px on H5, resize-none on textarea) ==================== */
+.field-control {
+  background-color: var(--bg-subcard);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-control);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+[data-theme="dark"] .field-control {
+  background-color: var(--bg-groove);
+  box-shadow: var(--groove-shadow);
+}
+
+textarea.field-control {
+  resize: none;
+}
+
+@media (min-width: 640px) {
+  .field-control {
+    font-size: 14px;
+  }
+}
+
+.field-control::placeholder {
+  color: var(--text-muted);
+}
+
+.field-control:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--text-primary),
+    0 0 0 4px var(--ring-focus);
+}
+
+/* Semantic Status Pills */
+.badge-ok {
+  color: var(--signal-ok);
+  background-color: var(--signal-ok-bg);
+  box-shadow: inset 0 0 0 1px var(--signal-ok-ring);
+}
+
+.badge-warn {
+  color: var(--signal-warn);
+  background-color: var(--signal-warn-bg);
+  box-shadow: inset 0 0 0 1px var(--signal-warn-ring);
+}
+
+.badge-risk {
+  color: var(--signal-risk);
+  background-color: var(--signal-risk-bg);
+  box-shadow: inset 0 0 0 1px var(--signal-risk-ring);
+}
+
+.bar-transition {
+  transition: width 240ms var(--ease-out);
+}
+
+.gauge-transition {
+  transition: stroke-dashoffset 240ms var(--ease-out), stroke 200ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== PRINT-TO-PDF CLEAN EXPORT ==================== */
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg-canvas: #FFFFFF !important;
+    --bg-card: #FFFFFF !important;
+    --bg-subcard: #FFFFFF !important;
+    --bg-groove: #F4F5F7 !important;
+    --bg-muted: #F4F5F7 !important;
+    --text-primary: #0F1115 !important;
+    --text-secondary: #374151 !important;
+    --text-muted: #5C6472 !important;
+    --border-subtle: #D1D5DB !important;
+    --border-strong: #9CA3AF !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F1115 !important;
+    font-size: 10.5pt;
+  }
+
+  .no-print,
+  .ambient-stage,
+  .status-beacon::after {
+    display: none !important;
+  }
+
+  .print-full-width {
+    grid-column: 1 / -1 !important;
+    max-width: 100% !important;
+  }
+
+  .bezel-shell {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .bezel-core,
+  .surface-bar {
+    border: 1px solid #D1D5DB !important;
+    box-shadow: none !important;
+  }
+
+  [data-motion-block] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-radix-accordion-content] {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}

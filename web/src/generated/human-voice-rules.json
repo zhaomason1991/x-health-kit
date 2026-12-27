@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Generic, fully anonymized editorial style rules for plain, evidence-grounded technical & creator writing (EN/ZH). Zero personal identifiers.",
+  "zhBannedWords": [
+    "赋能",
+    "抓手",
+    "组合拳",
+    "护城河",
+    "降本增效",
+    "深度剖析",
+    "保驾护航",
+    "一文读懂",
+    "底层逻辑",
+    "痛点直击",
+    "全链路闭环",
+    "一站式打造",
+    "降维打击",
+    "重新定义",
+    "释放潜能",
+    "值得注意的是",
+    "总而言之",
+    "综上所述",
+    "说白了"
+  ],
+  "zhSlopPatterns": [
+    {
+      "id": "zh_false_contrast",
+      "label": "套路化二元反转句式（不是…而是… / 不仅…更是…）",
+      "tokens": [
+        "不是",
+        "而是",
+        "不仅是",
+        "更是"
+      ]
+    },
+    {
+      "id": "zh_condescending_opener",
+      "label": "居高临下预设读者误区（很多人以为…其实…）",
+      "tokens": [
+        "很多人以为",
+        "大多数人不知道",
+        "你可能会觉得"
+      ]
+    },
+    {
+      "id": "zh_excessive_emdash",
+      "label": "密集使用破折号连接长句",
+      "token": "——",
+      "warnCount": 2
+    }
+  ],
+  "enBannedWords": [
+    "delve",
+    "tapestry",
+    "vibrant",
+    "groundbreaking",
+    "synergy",
+    "paramount",
+    "multifaceted",
+    "myriad",
+    "game-changer",
+    "unleash",
+    "skyrocket",
+    "revolutionize"
+  ],
+  "enSlopOpeners": [
+    "in today's fast-paced",
+    "in today's digital landscape",
+    "let's dive right in",
+    "here's the brutal truth",
+    "unpopular opinion:",
+    "in conclusion,",
+    "the future looks bright"
+  ],
+  "promptGuardrails": {
+    "zh": [
+      "平视交流，直接给判断、证据和具体动作，严禁写「很多人以为」「值得注意的是」「总而言之」等导师腔与总结套话。",
+      "禁用「赋能、抓手、底层逻辑、组合拳、保驾护航、降维打击、说白了」等空洞黑话，把「进行优化/处理」改为直接的动作动词。",
+      "每个结论必须挂接传入的真实统计指标或具体帖子编号，样本不足或证据未确认处直说「证据不足」，绝不脑补。",
+      "中文与英文单词、数字之间留一个半角空格；少用破折号；说完最后一条可执行动作直接停笔，不写励志或升华结尾。"
+    ],
+    "en": [
+      "Write in a plain, peer-to-peer analytical tone. State the finding, cite the exact metric or post snippet, and give the concrete action.",
+      "Never use AI filler vocabulary (delve, tapestry, vibrant, crucial, robust, seamless, groundbreaking, leverage, synergy, paramount, multifaceted, myriad) or generic intros/outros.",
+      "Do not invent causes not supported by the supplied metrics. Where sample size is insufficient, say so plainly.",
+      "Use short sentences and active verbs. Stop immediately after the final actionable step without a motivational wrap-up."
+    ]
+  }
+}

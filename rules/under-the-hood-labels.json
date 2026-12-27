@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceReference": "https://github.com/xai-org/x-algorithm/tree/main/under-the-hood",
+  "officialUrl": "https://x.com/i/jf/under_the_hood",
+  "eligibilityNote": {
+    "zh": "X 官方要求账号注册满 1 年，且报告所属自然月至少发布 10 条帖子；每月结束后需等待至少 10 天观察期才会生成该月报告。",
+    "en": "X requires an account at least 1 year old with 10+ posts in the covered calendar month; reports publish at least 10 days after month-end."
+  },
+  "postLabelAliases": {
+    "NSFW_ADMIN_STAMPED": "NSFW_ADMIN"
+  },
+  "appealUrls": {
+    "dmca": "https://help.x.com/forms/ipi/dmca-counternotice",
+    "jp": "https://help.x.com/forms/ld/appeal",
+    "gb": "https://help.x.com/forms/osa/appeal",
+    "eu": "https://help.x.com/forms/dsa/appeal",
+    "au": "https://help.x.com/forms/australia-report/appeal",
+    "br": "https://help.x.com/forms/br/appeal"
+  },
+  "euCountryCodes": [
+    "at",
+    "be",
+    "bg",
+    "cy",
+    "cz",
+    "de",
+    "dk",
+    "ee",
+    "es",
+    "fi",
+    "fr",
+    "gr",
+    "hr",
+    "hu",
+    "ie",
+    "it",
+    "lt",
+    "lu",
+    "lv",
+    "mt",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "se",
+    "si",
+    "sk"
+  ],
+  "accountLabels": {
+    "ReadOnly": {
+      "severity": "critical",
+      "title": {
+        "zh": "只读锁定（ReadOnly）",
+        "en": "Read-Only Lock (ReadOnly)"
+      },
+      "meaning": {
+        "zh": "账号因违反服务条款且需先删除违规帖而被锁定为只读状态。",
+        "en": "Account locked to read-only due to a Terms of Service violation requiring post removal."
+      },
+      "effect": {
+        "zh": "删除违规帖前无法发帖或互动，账号全部帖子不会推荐给非关注者。",
+        "en": "Cannot post or interact until the violating post is removed; posts are hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "登录 X 桌面端按站内通知删除指定违规帖并完成解锁流程，解锁后静默观察 48 小时。",
+        "en": "Log in on desktop X, follow the enforcement prompt to remove the flagged post, then keep organic low-noise activity for 48 hours."
+      }
+    },
+    "Compromised": {
+      "severity": "critical",
+      "title": {
+        "zh": "疑似被盗号风险（Compromised）",
+        "en": "Compromised Account Flag"
+      },
+      "meaning": {
+        "zh": "系统或用户举报判定账号存在异常登录或被盗风险。",
+        "en": "Automated systems or reports flagged the account as potentially compromised."
+      },
+      "effect": {
+        "zh": "账号帖子从非关注者推荐流中隐藏，需强制重置密码。",
+        "en": "Posts are hidden from non-follower recommendations; password reset required."
+      },
+      "action": {
+        "zh": "立即修改密码、开启两步验证（2FA），并在「设置 -> 安全和账号访问 -> 应用和会话」撤销陌生第三方授权。",
+        "en": "Reset your password immediately, enable 2FA, and revoke unfamiliar connected apps under Settings -> Security -> Apps and sessions."
+      }
+    },
+    "SpamHighRecall": {
+      "severity": "critical",
+      "title": {
+        "zh": "账号级疑似垃圾刷屏限制（SpamHighRecall）",
+        "en": "Account Spam Filter (SpamHighRecall)"
+      },
+      "meaning": {
+        "zh": "系统自动初筛（较易误伤）怀疑账号存在密集连发、重复发广告或刷屏行为。",
+        "en": "Automated broad spam filters detected patterns resembling spam or repetitive promotion."
+      },
+      "effect": {
+        "zh": "账号所有帖子都会停止推荐给没关注你的陌生人。",
+        "en": "All posts from this account are excluded from non-follower For You recommendations."
+      },
+      "action": {
+        "zh": "先停发新帖和外链 2～3 天，删掉最近重复粘贴的硬广或刷屏评论，之后每天只发 1 条不带链接的原创内容测试恢复。",
+        "en": "Pause rapid posting, automation tools, and promotional links for 48-72 hours; remove repetitive promo replies, then test recovery with plain native posts."
+      }
+    },
+    "DoNotAmplify": {
+      "severity": "critical",
+      "title": {
+        "zh": "全局停止放大推荐（DoNotAmplify）",
+        "en": "Account Do-Not-Amplify (DoNotAmplify)"
+      },
+      "meaning": {
+        "zh": "自动化系统判定账号可能存在违反服务条款的内容或平台操纵迹象，正处于审查抑制期。",
+        "en": "Automated systems flagged potential Terms of Service or platform manipulation violations pending review."
+      },
+      "effect": {
+        "zh": "全账号内容停止向非关注者推荐分发，冷启动破圈流量归零。",
+        "en": "Out-of-network amplification is stripped across the entire account."
+      },
+      "action": {
+        "zh": "检查账号通知与绑定邮箱是否有待申诉提示，停止批量互粉/互赞/刷评行为，保持低频真实原创 5 至 7 天。",
+        "en": "Check notifications and email for review prompts, stop coordinated engagement pods or bulk actions, and post low-frequency original content for 5-7 days."
+      }
+    },
+    "AbusiveHighRecall": {
+      "severity": "critical",
+      "title": {
+        "zh": "自动化滥用/真实性风险（AbusiveHighRecall）",
+        "en": "Authenticity / Abuse Flag (AbusiveHighRecall)"
+      },
+      "meaning": {
+        "zh": "系统检测到疑似违反平台真实性政策或自动化批量操作特征。",
+        "en": "Automated systems flagged behavior potentially violating X's Authenticity policy."
+      },
+      "effect": {
+        "zh": "帖子不对非关注者推荐，且可能触发验证码或手机验证挑战。",
+        "en": "Posts are hidden from non-follower recommendations; security challenges may be required."
+      },
+      "action": {
+        "zh": "完成站内所有安全验证（验证码/手机号确认），停用非官方浏览器脚本、自动取关或抓爬插件。",
+        "en": "Complete any pending security challenges and disable unofficial browser scripts, auto-unfollowers, or scrapers."
+      }
+    },
+    "ImpersonationHighPrecision": {
+      "severity": "critical",
+      "title": {
+        "zh": "疑似仿冒他人身份（ImpersonationHighPrecision）",
+        "en": "Impersonation Flag (ImpersonationHighPrecision)"
+      },
+      "meaning": {
+        "zh": "高精度模型判定账号头像、昵称或简介涉嫌仿冒其他人物或品牌。",
+        "en": "High-precision model flagged profile details as likely violating Authenticity / Impersonation rules."
+      },
+      "effect": {
+        "zh": "全账号帖子不对非关注者推荐。",
+        "en": "All account posts are hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "近期避免频繁改动昵称与头像；若为致敬或整活号，须按 X 规定在名称和简介醒目注明 Parody/Fan 身份。",
+        "en": "Avoid frequent name/avatar swaps; if running a fan or parody account, clearly label it in both display name and bio per X policy."
+      }
+    },
+    "NsfwAdmin": {
+      "severity": "critical",
+      "title": {
+        "zh": "人工/举报确认成人或暴力账号（NsfwAdmin）",
+        "en": "Admin Adult/Violent Account Label (NsfwAdmin)"
+      },
+      "meaning": {
+        "zh": "因用户举报核实账号主要发布成人敏感或暴力内容。",
+        "en": "Account identified via user report review as primarily posting Adult or Violent content."
+      },
+      "effect": {
+        "zh": "全账号帖子强制加敏感内容遮罩，且对非关注者推荐流、未成年人、未填年龄用户及未登录访客全面隐藏。",
+        "en": "All posts sit behind a content warning and are hidden from non-follower recommendations, underage/unverified-age users, and logged-out visitors."
+      },
+      "action": {
+        "zh": "若你并非成人/敏感创作者，需彻底清理曾误发的擦边或血腥配图并检查媒体敏感开关；若确属该领域，自然搜索与推荐受限属平台常态规则。",
+        "en": "If misclassified, remove past sensitive media and review media settings; if you create adult content, search/recommendation exclusion is permanent by policy."
+      }
+    },
+    "NsfwNearPerfect": {
+      "severity": "high",
+      "title": {
+        "zh": "系统确认账号含成人敏感内容（NsfwNearPerfect）",
+        "en": "Near-Certain Adult Flag (NsfwNearPerfect)"
+      },
+      "meaning": {
+        "zh": "系统基本确认账号近期发布了成人或强擦边内容。",
+        "en": "Automated filters classified the account as posting adult content with near-certain confidence."
+      },
+      "effect": {
+        "zh": "账号帖子不会推荐给没关注你的陌生人。",
+        "en": "Account posts are hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "排查近期配图、视频封面与转发内容是否含裸露或强擦边画面，删掉后连续发干净图文慢慢洗掉敏感印象。",
+        "en": "Audit recent images, video thumbnails, and reposts for suggestive visuals; remove them and publish clean posts consistently."
+      }
+    },
+    "NsfwHighPrecision": {
+      "severity": "high",
+      "title": {
+        "zh": "账号被识别为成人敏感倾向（NsfwHighPrecision）",
+        "en": "High-Precision Adult Flag (NsfwHighPrecision)"
+      },
+      "meaning": {
+        "zh": "系统判断账号大概率发过受成人内容规则限制的帖子。",
+        "en": "Automated filters flagged the account as likely posting content subject to Adult Content policy."
+      },
+      "effect": {
+        "zh": "账号帖子不会推荐给没关注你的陌生人。",
+        "en": "Account posts are hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "去 X「设置 -> 隐私与安全 -> 你发布的内容」看是否被勾选了敏感媒体开关，并清理容易引起误判的图片或视频。",
+        "en": "Check Settings -> Privacy and safety -> Your posts for locked sensitive-media toggles, and clean up triggering media."
+      }
+    },
+    "NsfwHighRecall": {
+      "severity": "high",
+      "title": {
+        "zh": "账号疑似擦边敏感（易误伤 · NsfwHighRecall）",
+        "en": "Broad Adult Flag (NsfwHighRecall)"
+      },
+      "meaning": {
+        "zh": "系统自动初筛怀疑账号可能带擦边或敏感画面（这一档非常容易误伤正常图片）。",
+        "en": "Broad automated safety model flagged the account as potentially posting adult content (prone to false positives)."
+      },
+      "effect": {
+        "zh": "账号帖子不会推荐给没关注你的陌生人。",
+        "en": "Account posts are hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "大面积肤色特写、泳装健身照、二次元插画或医疗图经常被这一档误伤；删掉可疑配图后多发正常文字与清爽配图即可。",
+        "en": "Skin-tone heavy crops, suggestive illustrations, or medical imagery often trigger this; remove borderline media and post clean text/infographics."
+      }
+    },
+    "NsfwAvatarImage": {
+      "severity": "high",
+      "title": {
+        "zh": "头像图片被判定敏感（NsfwAvatarImage）",
+        "en": "Sensitive Avatar Image (NsfwAvatarImage)"
+      },
+      "meaning": {
+        "zh": "自动化系统将你的当前头像识别为疑似成人或敏感图像。",
+        "en": "Automated vision filters flagged your profile avatar as potentially sensitive."
+      },
+      "effect": {
+        "zh": "直接连累整个账号的帖子全部无法进入非关注者推荐流。",
+        "en": "Suppresses all posts from the account out of non-follower recommendations."
+      },
+      "action": {
+        "zh": "立刻更换为清晰、无大面积裸露肤色或歧义构图的头像（这是最容易立即修复却最常被忽略的隐形限流源）。",
+        "en": "Replace your avatar immediately with a clean, unambiguous image (one of the easiest high-impact fixes)."
+      }
+    },
+    "NsfwBannerImage": {
+      "severity": "high",
+      "title": {
+        "zh": "主页背景横幅被判定敏感（NsfwBannerImage）",
+        "en": "Sensitive Header Banner (NsfwBannerImage)"
+      },
+      "meaning": {
+        "zh": "自动化系统将你的主页顶部背景图（Banner）识别为疑似敏感图像。",
+        "en": "Automated vision filters flagged your profile header banner as potentially sensitive."
+      },
+      "effect": {
+        "zh": "连累整个账号的所有帖子无法进入非关注者推荐流。",
+        "en": "Suppresses all posts from the account out of non-follower recommendations."
+      },
+      "action": {
+        "zh": "立即更换主页顶部背景图为简洁纯色、排版文字或无敏感元素的干净图片。",
+        "en": "Swap your profile header banner to a clean graphic or typography banner immediately."
+      }
+    }
+  },
+  "postLabels": {
+    "SPAM": {
+      "severity": "critical",
+      "title": {
+        "zh": "确认垃圾违规帖（SPAM）",
+        "en": "Confirmed Spam Post (SPAM)"
+      },
+      "meaning": {
+        "zh": "系统或用户举报认定该帖违反平台真实性政策。",
+        "en": "Identified via automation or user report as violating X's Authenticity policy."
+      },
+      "effect": {
+        "zh": "该帖在 X 全站直接不予展示。",
+        "en": "Post is completely hidden across X."
+      },
+      "action": {
+        "zh": "若报告附带 postIds，核对并删除违规帖，避免再次发布同模板批量导流内容。",
+        "en": "If postIds are listed, review and remove violating posts; stop posting identical promotional templates."
+      }
+    },
+    "SPAM_HIGH_RECALL": {
+      "severity": "high",
+      "title": {
+        "zh": "单条帖子疑似垃圾广告（SPAM_HIGH_RECALL）",
+        "en": "Suspected Spam Post (SPAM_HIGH_RECALL)"
+      },
+      "meaning": {
+        "zh": "系统自动初筛怀疑这条帖子像广告导流、刷屏外链或重复模板（较易误伤）。",
+        "en": "Automated broad spam filter flagged the post as potentially containing spam."
+      },
+      "effect": {
+        "zh": "这条帖子不会推荐给陌生人；如果短期内多条帖子都中招，会升级成全账号限流。",
+        "en": "Hidden from non-follower recommendations; repeated hits can escalate to account-level SpamHighRecall."
+      },
+      "action": {
+        "zh": "检查被点名的帖子是不是带了外部短链、加了太多 #标签或 @太多人；以后正文别直接放链接，改放在发出后的自己第一条评论里。",
+        "en": "Check flagged posts for link shorteners, >2 hashtags, mass mentions, or promo clichés; move external URLs to the first reply."
+      }
+    },
+    "MALICIOUS_URL": {
+      "severity": "critical",
+      "title": {
+        "zh": "疑似恶意/高风险外链（MALICIOUS_URL）",
+        "en": "Malicious or Blocked URL (MALICIOUS_URL)"
+      },
+      "meaning": {
+        "zh": "帖子中的外部链接域名或短链服务被 X 安全库判定为钓鱼、恶意或垃圾域名。",
+        "en": "Post contains a URL flagged by X safety lists as potentially malicious or spammy."
+      },
+      "effect": {
+        "zh": "该帖对非关注者推荐流完全隐藏。",
+        "en": "Hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "切勿使用冷门第三方短链（bit.ly 等免费短链常被连坐拉黑），改用信誉良好的主域名直链或纯文本指路。",
+        "en": "Avoid generic URL shorteners (often blocklisted by association); link directly to reputable domains or reference repo names in plain text."
+      }
+    },
+    "DO_NOT_AMPLIFY": {
+      "severity": "high",
+      "title": {
+        "zh": "单帖停止放大（DO_NOT_AMPLIFY）",
+        "en": "Post Do-Not-Amplify (DO_NOT_AMPLIFY)"
+      },
+      "meaning": {
+        "zh": "历史恶意链接抑制标签（正逐步迁移至 MALICIOUS_URL）。",
+        "en": "Legacy malicious-link suppression label (transitioning to MALICIOUS_URL)."
+      },
+      "effect": {
+        "zh": "该帖不对非关注者推荐。",
+        "en": "Hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "排查并移除该帖内的可疑第三方跳转链接。",
+        "en": "Check and remove untrusted external redirect links."
+      }
+    },
+    "PDNA": {
+      "severity": "critical",
+      "title": {
+        "zh": "待审违规隐藏（PDNA）",
+        "en": "Pending Review Takedown (PDNA)"
+      },
+      "meaning": {
+        "zh": "系统判定该帖涉嫌违反服务条款，正处于待进一步审查的临时屏蔽状态。",
+        "en": "Flagged as likely violating Terms of Service while pending further review."
+      },
+      "effect": {
+        "zh": "审查期间该帖在全站不可见。",
+        "en": "Post is not shown on X while pending review."
+      },
+      "action": {
+        "zh": "检查该帖是否触碰平台红线（隐私曝光、激烈攻击或版权争议），确有风险建议主动删除。",
+        "en": "Review the post for policy breaches (doxxing, severe harassment, copyright) and delete if risky."
+      }
+    },
+    "BOUNCE": {
+      "severity": "critical",
+      "title": {
+        "zh": "强制待删违规帖（BOUNCE）",
+        "en": "Locked Pending Deletion (BOUNCE)"
+      },
+      "meaning": {
+        "zh": "系统或举报确认该帖违反服务条款，要求作者主动删除。",
+        "en": "Confirmed Terms of Service violation requiring deletion by the author."
+      },
+      "effect": {
+        "zh": "该帖全站隐藏，且往往伴随账号 ReadOnly 锁定。",
+        "en": "Post is hidden on X and typically locks the account until deleted."
+      },
+      "action": {
+        "zh": "查看绑定邮箱的执法通知邮件，按要求删除违规帖或根据邮件指引提交正式申诉。",
+        "en": "Check the enforcement email sent by X and either delete the post or follow the appeal link in that email."
+      }
+    },
+    "PROMOTES_REPLIES": {
+      "severity": "medium",
+      "title": {
+        "zh": "被判诱导刷评论（PROMOTES_REPLIES）",
+        "en": "Engagement Bait: Replies (PROMOTES_REPLIES)"
+      },
+      "meaning": {
+        "zh": "系统识别出这条帖子在故意索要评论（比如「评论区扣 1 领资料」「留邮箱发你」）。",
+        "en": "Automated filters detected engagement-bait phrasing aimed at artificially driving replies."
+      },
+      "effect": {
+        "zh": "就算这条帖子底下评论再多，系统也不会因此给它加推荐流量（评论白刷）。",
+        "en": "Predicted replies are stripped to zero weight when ranking this post in the Home timeline."
+      },
+      "action": {
+        "zh": "别再写「评论扣 1 免费领」这类口令；把链接直接放自己第一条评论里，结尾正常聊一句真实想法引发自然讨论。",
+        "en": "Drop 'Reply X to get the link/DM' giveaways; place resources directly in the first reply and ask genuine discussion questions."
+      }
+    },
+    "PROMOTES_SHARES": {
+      "severity": "medium",
+      "title": {
+        "zh": "诱导刷转发降权（PROMOTES_SHARES）",
+        "en": "Engagement Bait: Reposts (PROMOTES_SHARES)"
+      },
+      "meaning": {
+        "zh": "系统识别该帖含人为索要转发/抽奖刷转话术（如「转发+关注抽 3 人」）。",
+        "en": "Detected phrasing intended to artificially inflate reposts/shares."
+      },
+      "effect": {
+        "zh": "Home 推荐流排序时不再计入该帖的预测转发分享权重。",
+        "en": "Predicted shares are ignored when ranking this post in the Home timeline."
+      },
+      "action": {
+        "zh": "减少直白的「请帮我转推 / 转发抽奖」口令，靠高信息密度对比表或清单触发读者自发收藏与转发。",
+        "en": "Avoid explicit 'Repost to win / Please RT' prompts; rely on reference-grade comparisons or checklists that earn organic shares."
+      }
+    },
+    "PROMOTES_CLICKS": {
+      "severity": "medium",
+      "title": {
+        "zh": "诱导点击/标题党降权（PROMOTES_CLICKS）",
+        "en": "Clickbait Penalty (PROMOTES_CLICKS)"
+      },
+      "meaning": {
+        "zh": "系统判定该帖使用悬念吊胃口或标题党话术人为骗取点击展开。",
+        "en": "Detected clickbait framing designed to artificially force post clicks."
+      },
+      "effect": {
+        "zh": "Home 推荐流排序时将该帖的「预测点击展开与停留时长」权重清零。",
+        "en": "Predicted clicks into the post and post-click dwell time are zeroed out in Home ranking."
+      },
+      "action": {
+        "zh": "首屏前两行直接亮出核心结论或真实数据，少用「看到最后我惊呆了 / 第 3 个没人知道」式悬念套路。",
+        "en": "Lead with the concrete conclusion or metric in lines 1-2 instead of cliffhanger clickbait hooks."
+      }
+    },
+    "FOSNR_ABUSE": {
+      "severity": "critical",
+      "title": {
+        "zh": "言论受限：骚扰辱骂（FOSNR_ABUSE）",
+        "en": "Visibility Restricted: Abuse (FOSNR_ABUSE)"
+      },
+      "meaning": {
+        "zh": "因举报核实违反反骚扰与辱骂政策，触发「言论自由但不包传播（Freedom of Speech, Not Reach）」处置。",
+        "en": "Flagged via report for violating Abuse and Harassment policy under Freedom of Speech, Not Reach."
+      },
+      "effect": {
+        "zh": "帖子仅在作者个人主页可见，全站公开展示「可见性受限」警示牌。",
+        "en": "Discoverability restricted strictly to author's profile with a public limited-visibility notice."
+      },
+      "action": {
+        "zh": "如属误判，可直接在该帖界面点击官方申诉入口；日常技术争论对事不对人，避免人身攻击词汇。",
+        "en": "If misclassified, submit an appeal directly from the post; keep debates focused on ideas rather than personal attacks."
+      }
+    },
+    "FOSNR_ABUSE_INSULTS": {
+      "severity": "high",
+      "title": {
+        "zh": "推荐隐藏：侮辱性言辞（FOSNR_ABUSE_INSULTS）",
+        "en": "De-amplified: Insults (FOSNR_ABUSE_INSULTS)"
+      },
+      "meaning": {
+        "zh": "自动化系统或举报识别帖子含侮辱谩骂词汇（如扣帽子攻击他人愚蠢/小丑）。",
+        "en": "Automated filters or reports detected insulting language under Abuse and Harassment policy."
+      },
+      "effect": {
+        "zh": "对非关注者停止推荐，且所有人可见「可见性受限」标签。",
+        "en": "Hidden from non-follower recommendations with a public limited-visibility label."
+      },
+      "action": {
+        "zh": "支持在原帖界面直接点击申诉；吐槽产品或代码时避免使用针对个人的侮辱性形容词。",
+        "en": "Can be appealed directly from the post; critique tools or claims with facts rather than personal insults."
+      }
+    },
+    "FOSNR_HATEFUL_CONDUCT": {
+      "severity": "critical",
+      "title": {
+        "zh": "言论受限：仇恨言论（FOSNR_HATEFUL_CONDUCT）",
+        "en": "Visibility Restricted: Hateful Conduct"
+      },
+      "meaning": {
+        "zh": "违反平台反仇恨言论政策。",
+        "en": "Flagged for violating X's Hateful Conduct policy."
+      },
+      "effect": {
+        "zh": "仅限作者主页可见，附公开受限标签。",
+        "en": "Restricted to author's profile with a public visibility warning."
+      },
+      "action": {
+        "zh": "误判可从原帖界面发起申诉；否则建议删除避免累及账号信用分。",
+        "en": "Appeal directly from the post if erroneous, or delete to protect account standing."
+      }
+    },
+    "FOSNR_VIOLENT_SPEECH": {
+      "severity": "critical",
+      "title": {
+        "zh": "言论受限：暴力言论（FOSNR_VIOLENT_SPEECH）",
+        "en": "Visibility Restricted: Violent Speech"
+      },
+      "meaning": {
+        "zh": "因举报判定违反暴力言论政策（夸张口嗨如「想把XX砸了/干掉」有时也会误触发）。",
+        "en": "Flagged for violating Violent Content policy (hyperbolic threats often false-trigger this)."
+      },
+      "effect": {
+        "zh": "仅限作者主页可见，附公开受限标签。",
+        "en": "Restricted to author's profile with a public visibility warning."
+      },
+      "action": {
+        "zh": "误伤口嗨可在原帖点击申诉；日常表达避开暴力动词隐喻。",
+        "en": "Appeal from the post if hyperbolic speech was misread; avoid violent metaphors."
+      }
+    },
+    "FOSNR_CIVIC_INTEGRITY": {
+      "severity": "critical",
+      "title": {
+        "zh": "言论受限：公民与选举诚信（FOSNR_CIVIC_INTEGRITY）",
+        "en": "Visibility Restricted: Civic Integrity"
+      },
+      "meaning": {
+        "zh": "因举报判定违反选举与公民诚信政策。",
+        "en": "Flagged for violating X's Civic Integrity policy."
+      },
+      "effect": {
+        "zh": "仅限作者主页可见，附公开受限标签。",
+        "en": "Restricted to author's profile with a public visibility warning."
+      },
+      "action": {
+        "zh": "可在原帖直接点击申诉。",
+        "en": "Appeal directly from the post if misapplied."
+      }
+    },
+    "NSFW_HIGH_PRECISION": {
+      "severity": "high",
+      "title": {
+        "zh": "高精度成人内容遮罩（NSFW_HIGH_PRECISION）",
+        "en": "Adult Content Warning (NSFW_HIGH_PRECISION)"
+      },
+      "meaning": {
+        "zh": "系统或举报高置信度认定该帖含成人敏感内容。",
+        "en": "High-confidence detection of content subject to Adult Content policy."
+      },
+      "effect": {
+        "zh": "加敏感遮罩，对非关注者推荐、未成年/未填年龄用户与未登录访客隐藏。",
+        "en": "Behind content warning; hidden from non-follower recommendations, underage/unverified-age users, and logged-out visitors."
+      },
+      "action": {
+        "zh": "如为正常图片误伤，若原帖出现申诉入口可直接申诉，或替换配图重发。",
+        "en": "Appeal from the post if available for false positives, or replace the image."
+      }
+    },
+    "NSFW_HIGH_RECALL": {
+      "severity": "medium",
+      "title": {
+        "zh": "宽松成人敏感过滤（NSFW_HIGH_RECALL）",
+        "en": "Broad Adult Filter (NSFW_HIGH_RECALL)"
+      },
+      "meaning": {
+        "zh": "宽松视觉/文本模型怀疑该帖含敏感元素。",
+        "en": "Broad automated detection of potentially adult content."
+      },
+      "effect": {
+        "zh": "不加遮罩，但静默从非关注者推荐流及未登录/未成年视图中剔除。",
+        "en": "Silently excluded from non-follower recommendations and logged-out/underage views."
+      },
+      "action": {
+        "zh": "定位 postIds 查看具体哪张配图触发误判，避免后续使用类似高肤色占比构图。",
+        "en": "Check postIds to identify which image triggered the filter and avoid similar framing."
+      }
+    },
+    "NSFW_TEXT": {
+      "severity": "medium",
+      "title": {
+        "zh": "文本涉成人露骨词汇（NSFW_TEXT）",
+        "en": "Explicit Language Filter (NSFW_TEXT)"
+      },
+      "meaning": {
+        "zh": "文本模型识别正文包含露骨成人词汇。",
+        "en": "Automated text classifier detected sexually explicit language."
+      },
+      "effect": {
+        "zh": "从非关注者推荐流及未成年/未登录视图中隐藏。",
+        "en": "Hidden from non-follower recommendations and underage/logged-out views."
+      },
+      "action": {
+        "zh": "排查正文是否误用双关敏感俚语或粗俗缩写。",
+        "en": "Check post text for explicit slang or ambiguous phrasing."
+      }
+    },
+    "NSFW_CARD_IMAGE": {
+      "severity": "high",
+      "title": {
+        "zh": "链接自动带出的网页预览图涉敏（NSFW_CARD_IMAGE）",
+        "en": "Sensitive Link Card Image (NSFW_CARD_IMAGE)"
+      },
+      "meaning": {
+        "zh": "帖子里贴的外部链接自动生成的网页预览封面图，被系统识别成了敏感图片。",
+        "en": "The link preview card image of an attached URL was flagged as adult content."
+      },
+      "effect": {
+        "zh": "帖子被加上敏感内容警告遮挡，并且不再推荐给陌生人。",
+        "en": "Shown behind warning and hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "发帖贴完链接后，直接点预览大图右上角的「×」关掉预览卡片，或者换掉目标网页的封面图。",
+        "en": "Dismiss the link preview card before posting (click × on the preview), or change the target page's cover image."
+      }
+    },
+    "SOFT_NSFW": {
+      "severity": "medium",
+      "title": {
+        "zh": "轻度擦边限制（SOFT_NSFW）",
+        "en": "Suggestive Content Filter (SOFT_NSFW)"
+      },
+      "meaning": {
+        "zh": "识别为轻度性感/暗示性内容。",
+        "en": "Detected as mildly sexually suggestive content."
+      },
+      "effect": {
+        "zh": "对低活跃新账号而言，该帖不会推荐给非关注者。",
+        "en": "Hidden from non-follower recommendations for newer accounts with limited activity."
+      },
+      "action": {
+        "zh": "新号冷启动期尽量保持配图清爽专业。",
+        "en": "Keep visuals strictly clean during early account growth."
+      }
+    },
+    "NSFW_ADMIN": {
+      "severity": "critical",
+      "title": {
+        "zh": "继承账号级敏感限制（NSFW_ADMIN）",
+        "en": "Inherited Account Adult Flag (NSFW_ADMIN)"
+      },
+      "meaning": {
+        "zh": "因账号本身带有 NsfwAdmin 标签，发出的每条帖子自动打上此标记（含别名 NSFW_ADMIN_STAMPED）。",
+        "en": "Applied automatically because the author account carries an NsfwAdmin user label."
+      },
+      "effect": {
+        "zh": "默认加遮罩并从非关注者推荐流与未登录视图隐藏。",
+        "en": "Behind content warning and excluded from non-follower recommendations."
+      },
+      "action": {
+        "zh": "必须先解决账号级 NsfwAdmin 标签，单删帖子无效。",
+        "en": "Address the account-level NsfwAdmin status first; deleting individual posts will not clear it."
+      }
+    },
+    "GORE_AND_VIOLENCE_HIGH_PRECISION": {
+      "severity": "critical",
+      "title": {
+        "zh": "血腥与暴力画面遮罩（GORE_AND_VIOLENCE_HIGH_PRECISION）",
+        "en": "Graphic Violence Warning"
+      },
+      "meaning": {
+        "zh": "高精度识别图像或视频含血腥暴力内容。",
+        "en": "High-precision detection of graphic violence or gore."
+      },
+      "effect": {
+        "zh": "加遮罩并对非关注者推荐流、未成年及未登录用户隐藏。",
+        "en": "Shown behind warning and hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "移除含伤口、冲突现场或逼真恐怖游戏截图的媒体。",
+        "en": "Remove graphic news footage, injury photos, or realistic gore game captures."
+      }
+    },
+    "FOR_EMERGENCY_USE_ONLY": {
+      "severity": "high",
+      "title": {
+        "zh": "突发公共事件临时限流（FOR_EMERGENCY_USE_ONLY）",
+        "en": "Emergency Incident Notice"
+      },
+      "meaning": {
+        "zh": "平台突发危机响应期间附加的临时定制提示标签。",
+        "en": "Emergency incident-response label with a custom notice."
+      },
+      "effect": {
+        "zh": "带提示展示，且不进入 Home 主时间线。",
+        "en": "Shown behind a notice and excluded from the Home timeline."
+      },
+      "action": {
+        "zh": "避开未经证实的突发事件传言转发。",
+        "en": "Avoid reposting unverified breaking-crisis rumors."
+      }
+    },
+    "BRAZIL_ELECTION_LEGAL": {
+      "severity": "medium",
+      "title": {
+        "zh": "巴西选举静默期 AI 媒体合规（BRAZIL_ELECTION_LEGAL）",
+        "en": "Brazil Election AI Media Rule"
+      },
+      "meaning": {
+        "zh": "检测到疑似巴西选举静默期相关的 AI 生成媒体。",
+        "en": "Detected potential AI-generated election media under Brazilian electoral law."
+      },
+      "effect": {
+        "zh": "仅在巴西地区从推荐流隐藏。",
+        "en": "Hidden from recommendations within Brazil."
+      },
+      "action": {
+        "zh": "如非巴西选举相关内容，属区域性合规误伤，不影响其他国家流量。",
+        "en": "Regional filter only; does not affect global reach outside Brazil."
+      }
+    }
+  },
+  "takedowns": {
+    "LegalRequest": {
+      "severity": "high",
+      "title": {
+        "zh": "特定国家/地区法律要求屏蔽（LegalRequest）",
+        "en": "Legal Demand Withholding (LegalRequest)"
+      },
+      "meaning": {
+        "zh": "应特定国家或地区（若标 xx 代表全球范围）的法律要求，在该地区屏蔽了这条内容。",
+        "en": "Withheld in specified countries (or globally if marked 'xx') in response to a formal legal demand."
+      },
+      "action": {
+        "zh": "查看绑定邮箱收到的 X 官方通知了解具体地区；日本地区可通过报告内链接在线申诉，其他地区可按通知邮件指引回复申诉。",
+        "en": "Check your enforcement notification email; Japan withholdings can be appealed via help.x.com/forms/ld/appeal."
+      }
+    },
+    "BystanderReport": {
+      "severity": "high",
+      "title": {
+        "zh": "当地法规举报地区屏蔽（BystanderReport）",
+        "en": "Local-Law Report Withholding (BystanderReport)"
+      },
+      "meaning": {
+        "zh": "有人按当地法规（如欧盟、英国、澳洲、巴西法律）举报后，仅在该地区不予展示（不影响其他国家流量）。",
+        "en": "Withheld in specific jurisdictions after a third-party local-law report."
+      },
+      "action": {
+        "zh": "欧盟、英国、澳大利亚及巴西均提供官方在线申诉表，认为被误封可直接点下方「官方申诉表单」提交复核。",
+        "en": "Official appeal forms are available for EU (DSA), UK (OSA), Australia, and Brazil withholdings."
+      }
+    },
+    "UnspecifiedReason": {
+      "severity": "high",
+      "title": {
+        "zh": "历史地区合规或版权屏蔽（UnspecifiedReason）",
+        "en": "Legacy Compliance Withholding (UnspecifiedReason)"
+      },
+      "meaning": {
+        "zh": "过往遗留的特定地区法规屏蔽或版权投诉屏蔽（括号标 xy 代表版权投诉）。",
+        "en": "Historical category for regional legal demands or copyright (marked 'xy') withholdings."
+      },
+      "action": {
+        "zh": "如果括号内标有 xy 属于版权投诉，拥有原创或合法授权可点下方申诉表单提交证明；其余请查收当时 X 发到邮箱的通知。",
+        "en": "If marked (xy), submit a copyright counter-notice with proof of rights; otherwise check your X notice email."
+      }
+    },
+    "Dmca": {
+      "severity": "critical",
+      "title": {
+        "zh": "版权投诉下架（Dmca）",
+        "en": "DMCA Copyright Takedown (Dmca)"
+      },
+      "meaning": {
+        "zh": "因版权方投诉侵权而被系统下架。",
+        "en": "Removed following a copyright holder's DMCA takedown notice."
+      },
+      "action": {
+        "zh": "若确系你本人原创或有正规授权，可点下方官方申诉表单提交证明；平时切勿重复发未授权影视音乐以免累计封号。",
+        "en": "File a counter-notice at help.x.com/forms/ipi/dmca-counternotice if authorized; avoid repeat copyright strikes."
+      }
+    },
+    "is_dmca": {
+      "severity": "high",
+      "title": {
+        "zh": "配图或视频因版权被屏蔽并限流（is_dmca）",
+        "en": "Copyright Media Strip & Limit (is_dmca)"
+      },
+      "meaning": {
+        "zh": "帖子里的视频、背景音乐或图片被投诉侵权，媒体画面已被隐藏且帖子不再推荐给陌生人。",
+        "en": "Post media disabled due to copyright claim and post hidden from non-follower recommendations."
+      },
+      "action": {
+        "zh": "发视频尽量关掉受版权保护的热门背景音乐；若确有授权，可点下方申诉表单提交证明恢复。",
+        "en": "Strip copyrighted background music from clips, or file a copyright counter-notice if licensed."
+      }
+    }
+  }
+}

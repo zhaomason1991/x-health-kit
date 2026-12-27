@@ -1,0 +1,126 @@
+{
+  "viral": {
+    "verdictCode": "L4_VIRAL_REGRESSION_ILLUSION",
+    "poolCounts": {
+      "matureOriginals": 12,
+      "matureReplies": 1,
+      "matureReposts": 1,
+      "immatureExcludedUnder48h": 1,
+      "overviewDays": 0
+    },
+    "recent": {
+      "count": 5,
+      "mean": 1110.0,
+      "median": 1120.0,
+      "q1": 1080.0,
+      "q3": 1150.0,
+      "iqr": 70.0,
+      "mad": 40.0
+    },
+    "baseline": {
+      "count": 7,
+      "mean": 7811.4286,
+      "median": 1140.0,
+      "q1": 1085.0,
+      "q3": 1175.0,
+      "iqr": 90.0,
+      "mad": 50.0
+    },
+    "mannWhitney": {
+      "u": 15.0,
+      "uMin": 15.0,
+      "pValue": 0.755051,
+      "method": "exact_dp"
+    },
+    "cliffsDelta": {
+      "delta": -0.142857,
+      "magnitude": "negligible"
+    },
+    "meanChangePct": -85.79,
+    "medianChangePct": -1.75
+  },
+  "friction": {
+    "verdictCode": "L1_HARD_RESTRICTION",
+    "recent": {
+      "count": 6,
+      "mean": 235.0,
+      "median": 235.0,
+      "q1": 222.5,
+      "q3": 247.5,
+      "iqr": 25.0,
+      "mad": 15.0
+    },
+    "baseline": {
+      "count": 7,
+      "mean": 1941.4286,
+      "median": 1940.0,
+      "q1": 1870.0,
+      "q3": 2015.0,
+      "iqr": 145.0,
+      "mad": 90.0
+    },
+    "mannWhitney": {
+      "u": 0.0,
+      "uMin": 0.0,
+      "pValue": 0.001166,
+      "method": "exact_dp"
+    },
+    "cliffsDelta": {
+      "delta": -1.0,
+      "magnitude": "large"
+    },
+    "funnel": {
+      "available": true,
+      "recentRates": {
+        "medianExpandPct": 4.374,
+        "medianHighValuePct": 0.408,
+        "medianProfilePct": 0.408
+      },
+      "baselineRates": {
+        "medianExpandPct": 7.902,
+        "medianHighValuePct": 3.405,
+        "medianProfilePct": 1.317
+      },
+      "highValueSignalDecay": true
+    },
+    "linkCohort": {
+      "available": true,
+      "withLinkCount": 6,
+      "noLinkCount": 7,
+      "withLinkMedian": 235.0,
+      "noLinkMedian": 1940.0,
+      "medianDiffPct": -87.89,
+      "cliffsDelta": {
+        "delta": -1.0,
+        "magnitude": "large"
+      },
+      "penalized": true
+    },
+    "actionIds": [
+      "cooldown_and_clean_l1",
+      "uth_post_BystanderReport",
+      "uth_post_PROMOTES_REPLIES",
+      "uth_post_SPAM_HIGH_RECALL",
+      "move_links_to_first_reply",
+      "rebuild_bookmark_reply_hooks"
+    ]
+  },
+  "preflight": {
+    "overall": "risk",
+    "score": 0,
+    "metrics": {
+      "hashtags": 5,
+      "mentions": 0,
+      "externalUrls": 1,
+      "similarityToPrevious": 0.66,
+      "aiSlopHits": 5
+    },
+    "findingIds": [
+      "external_link_in_body",
+      "engagement_bait_triggers",
+      "hashtag_overload",
+      "duplicate_similarity",
+      "ai_slop_tone"
+    ]
+  }
+}
