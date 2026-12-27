@@ -10,7 +10,7 @@
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/协议-PolyForm_Noncommercial_1.0.0-111318)](LICENSE)
 [![Python 3.9+ 标准库](https://img.shields.io/badge/Skill-Python_3.9%2B_零依赖-24292F)](skills/x-health-kit/SKILL.md)
-[![离线 CSP 零外传](https://img.shields.io/badge/网页安全-connect--src_'none'-067647)](web/public/_headers)
+[![离线 CSP 零外传](https://img.shields.io/badge/网页安全-connect--src_'none'-067647)](web/index.html)
 [![双端对拍测试](https://img.shields.io/badge/测试-10_Python_%2B_6_TS_对拍通过-1E4E8C)](.github/workflows/ci.yml)
 
 </div>
@@ -42,31 +42,11 @@
 
 ## 快速上手
 
-### 方式一：运行本地网页版（或 1 分钟部署到 Cloudflare Pages）
+### 方式一：直接打开在线网页版（免费、零安装）
 
-运行完整 Vitest 测试需要 **Node.js 22.12+**（仅执行 Vite 构建在 Node.js 20.19+ 也可运行）：
+无需 GitHub 账号、无需安装，电脑和手机浏览器点开即用：
 
-```bash
-cd web
-npm ci
-npm run dev
-```
-
-打包成纯静态文件：
-
-```bash
-cd web
-npm run build
-```
-
-挂到 Cloudflare Pages 免费托管时，按下面配置部署（离线安全头自动读取生效）：
-
-| Cloudflare Pages 配置项 | 填写内容 |
-| :--- | :--- |
-| Root directory | `web` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| 离线安全头 | 自动读取 [`web/public/_headers`](web/public/_headers)（强制 `connect-src 'none'`） |
+**https://zhaomason1991.github.io/x-health-kit/**
 
 ### 方式二：安装为 Agent Skill（支持 Antigravity、Claude Code、Cursor、Codex CLI、Gemini CLI）
 
@@ -137,7 +117,7 @@ python -B skills/x-health-kit/scripts/check_post_risk.py \
 网页端与 Python Skill 均通过 `scripts/sync_rules.py` 从 `rules/*.json` 同步规则；CI 每次提交都会核验双端字节一致，并跑完 `tests/` 下的 10 项 Python 测试与 `web/src/engine/parity.test.ts` 中的 6 项 TypeScript 数值对拍测试。
 
 <details>
-<summary>在本地跑完整套校验与对拍测试</summary>
+<summary>在本地跑完整套校验、构建与开发预览</summary>
 
 ```bash
 # 1. 核验规则双端同步与敏感信息防泄露
@@ -146,11 +126,14 @@ python -B scripts/verify_sync.py
 # 2. 运行 Python 引擎、解析器与本地安全测试（10 项）
 python -B tests/test_engine_and_safety.py
 
-# 3. 运行 TypeScript 引擎与双端数值对拍测试（6 项）
+# 3. 运行 TypeScript 引擎与双端数值对拍测试（6 项，需 Node.js 22.12+）
 npm test --prefix web
 
-# 4. 验证网页端静态打包
+# 4. 验证网页端静态打包（Node.js 20.19+ / 22.12+）
 npm run build --prefix web
+
+# 5. 本地启动网页开发预览（首次先执行 npm ci --prefix web）
+npm run dev --prefix web
 ```
 
 </details>
@@ -159,7 +142,7 @@ npm run build --prefix web
 
 ## 安全设计与它不做什么
 
-部署到 Cloudflare Pages 等支持 `_headers` 的静态托管平台时，[`web/public/_headers`](web/public/_headers) 会下发 `Content-Security-Policy: connect-src 'none'`，在浏览器层面强制断网；本地网页解析与 Python 脚本本身也均不发起任何网络请求。
+在线网页版直接在 [`web/index.html`](web/index.html) 中通过 `<meta>` CSP 强制约束 `connect-src 'none'`，确保导入的文件只留在当前浏览器标签页内存里；仓库同时保留 [`web/public/_headers`](web/public/_headers)，供自行部署到支持自定义响应头的静态托管平台时使用。网页端代码与 Python 脚本本身也均不发起任何网络请求。
 
 外部视角核验只生成可复制直达链接，由你换非关注小号或请朋友手动打开确认，绝不拿登录态去自动抓 `x.com` 搜索页或回复页，以免把正常账号抓进风控。
 

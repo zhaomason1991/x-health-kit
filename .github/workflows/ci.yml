@@ -41,6 +41,6 @@ jobs:
         working-directory: web
         run: npm test
 
-      - name: Build static Cloudflare Pages bundle
+      - name: Build static web bundle
         working-directory: web
         run: npm run build

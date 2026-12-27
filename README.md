@@ -10,7 +10,7 @@ English | [简体中文](README_CN.md)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-111318)](LICENSE)
 [![Python 3.9+ Stdlib](https://img.shields.io/badge/Skill-Python_3.9%2B_Stdlib-24292F)](skills/x-health-kit/SKILL.md)
-[![CSP connect-src none](https://img.shields.io/badge/Web_CSP-connect--src_'none'-067647)](web/public/_headers)
+[![CSP connect-src none](https://img.shields.io/badge/Web_CSP-connect--src_'none'-067647)](web/index.html)
 [![CI Verification](https://img.shields.io/badge/Tests-10_Py_%2B_6_TS_Parity-1E4E8C)](.github/workflows/ci.yml)
 
 </div>
@@ -42,31 +42,11 @@ Drop in your own official X exports (`Under the Hood .json`, `Analytics .csv`, o
 
 ## Quick Start
 
-### Option A: Static Web App (Local or Cloudflare Pages)
+### Option A: Open the Live Web App (Free, Zero Install)
 
-Requires **Node.js 22.12+** for running the full Vitest suite (Vite builds also work on Node.js 20.19+).
+Open directly in any desktop or mobile browser—no GitHub account, login, or installation required:
 
-```bash
-cd web
-npm ci
-npm run dev
-```
-
-Build the static bundle:
-
-```bash
-cd web
-npm run build
-```
-
-Cloudflare Pages settings:
-
-| Setting | Value |
-| :--- | :--- |
-| Root directory | `web` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Security headers | Auto-applied from [`web/public/_headers`](web/public/_headers) (`connect-src 'none'`) |
+**https://zhaomason1991.github.io/x-health-kit/**
 
 ### Option B: Agent Skill (Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI)
 
@@ -137,7 +117,7 @@ python -B skills/x-health-kit/scripts/check_post_risk.py \
 Both runtimes sync from `rules/*.json` via `scripts/sync_rules.py` and are checked byte-for-byte in CI alongside exact numeric parity tests (`10` Python unit tests in `tests/` + `6` Vitest parity tests in `web/src/engine/parity.test.ts`).
 
 <details>
-<summary>Run the full verification suite locally</summary>
+<summary>Run local verification, build, and web dev server</summary>
 
 ```bash
 # 1. Verify rule parity & secret/path leak guard
@@ -146,11 +126,14 @@ python -B scripts/verify_sync.py
 # 2. Run Python stdlib engine, parser & safety tests (10 tests)
 python -B tests/test_engine_and_safety.py
 
-# 3. Run TypeScript Vitest engine & cross-language parity tests (6 tests)
+# 3. Run TypeScript Vitest engine & cross-language parity tests (6 tests; Node.js 22.12+)
 npm test --prefix web
 
-# 4. Build static bundle
+# 4. Build static bundle (Node.js 20.19+ / 22.12+)
 npm run build --prefix web
+
+# 5. Start local web dev server (run npm ci --prefix web once first)
+npm run dev --prefix web
 ```
 
 </details>
@@ -159,7 +142,7 @@ npm run build --prefix web
 
 ## Security Model & What This Tool Does Not Do
 
-When deployed to Cloudflare Pages (or a host honoring `_headers`), [`web/public/_headers`](web/public/_headers) enforces `Content-Security-Policy: connect-src 'none'`, keeping uploaded exports strictly inside browser tab memory. Neither the web app nor the Python scripts initiate outbound HTTP requests.
+The hosted GitHub Pages web app enforces `Content-Security-Policy: connect-src 'none'` directly via `<meta>` in [`web/index.html`](web/index.html), keeping uploaded exports strictly inside browser tab memory; [`web/public/_headers`](web/public/_headers) is also kept in the repository for self-hosting on static platforms that honor custom HTTP response headers. Neither the web app nor the Python scripts initiate outbound HTTP requests.
 
 Rather than running scrapers inside your logged-in browser session—which can trigger rate limits or account locks on a healthy account—external checks generate copyable links so you can inspect search and reply visibility safely from a non-following account.
 
